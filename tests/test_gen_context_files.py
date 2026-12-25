@@ -360,7 +360,9 @@ def test_generate_produces_all_files(repo: Path) -> None:
 
 
 def test_generate_is_deterministic(repo: Path) -> None:
-    assert gcf.generate(repo) == gcf.generate(repo)
+    first = gcf.generate(repo)
+    second = gcf.generate(repo)
+    assert first == second
 
 
 def test_write_all_and_no_drift(repo: Path) -> None:
