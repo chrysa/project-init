@@ -32,7 +32,9 @@ pythonpath = ["scripts", "src"]
 
 [tool.coverage.run]
 source = ["scripts", "src/project_init"]
-omit = ["tests/*", "scripts/__main__.py"]
+# scripts/quality_gate.py is a copy distributed by shared-standards (sc-5283);
+# it is already excluded from ruff, so it is not measured here.
+omit = ["tests/*", "scripts/__main__.py", "scripts/quality_gate.py"]
 
 [tool.coverage.report]
 fail_under = 80
