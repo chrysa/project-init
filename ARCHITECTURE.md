@@ -55,6 +55,26 @@ Note: README and `src/project_init/README.md` describe the CLI as `init` / `list
 (and mention `update`); the actual `cli.py` exposes `init`, `list-types`, and `standards`.
 Trust the source — `update` is not implemented.
 
+## Control flow
+
+**`standards` command:** resolve profile (from `--profile` or the
+manifest's `standards_profile`) → `StandardsProfileResolver.resolve()` →
+print applicable domains.
+
+**`init` command (partial):** load manifest → `ForgeAdapter` merges
+modules into the structures document → invoke `fastapi-app-generator` CLI →
+report count. Full multi-concern scaffolding (`init`/`update` merge engine) is
+**planned** (ADR-001 §1, §4).
+
+## Delegation boundary (ADR-002)
+
+The "fatal hypothesis" is that the published forge/CI/hook tools are stable and
+complete enough to delegate to without post-patching their output. The
+**kill-test** measures files `project-init` must overwrite after a tool runs to
+reach `make ci` green; threshold is post-patch count > 0 on tool-owned files.
+The **validation gate** proves the boundary on `python-fastapi` first, before a
+general engine. Evidence lives in `tests/e2e-scenarios.md`.
+
 ## Data & external dependencies
 
 - Input manifest: `.project-init.yaml` (parsed into `ProjectManifest`).
