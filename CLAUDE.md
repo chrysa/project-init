@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # CLAUDE.md — project-init
 
 > @[claude-sonnet-4-6]
@@ -99,10 +101,7 @@ This project is indexed by GitNexus as **project-init** (34 symbols, 29 relation
 
 ## Skills
 
-Shared skills from `shared-standards/.claude/skills/`:
-
-- `ui-ux/SKILL.md` — UX/UI/ergonomics across ALL surfaces (web, CLI, VS Code, Discord, desktop, game, agent) + WCAG 2.1 AA + dark mode + i18n FR+EN (load when building any human-facing surface)
-
+Follow the /skills skill.
 
 <!-- chrysa:standards:start · managed by distribute-standards.sh · DO NOT EDIT -->
 # chrysa — Transverse Standards (core)
@@ -126,7 +125,7 @@ Shared skills from `shared-standards/.claude/skills/`:
 - Branch model — `main` is production, `develop` is the workspace
 - Merge
 - One PR per issue
-- Every PR references a Shortcut story
+- Every PR references a Shortcut story — except in public open-source repos (DEC-V3-006), where a linked GitHub issue is enough; Shortcut stays the internal tracker
 - Issues and PRs are type-driven
 
 ### Architecture, decoupling & portability · `standards/rules/architecture.md`
@@ -171,6 +170,8 @@ Shared skills from `shared-standards/.claude/skills/`:
 - Agent actions are governed
 - An AI feature is evaluated, not just shipped
 - An agent writes only where the owner owns
+- A retryable operation proves the retry has no external effects
+- A mass-mutation batch returns the explicit list of what it changed
 
 ### Security, identity & sessions · `standards/rules/security.md`
 - Per-person data implies a user account — no exceptions dressed up as simplicity
@@ -230,6 +231,7 @@ Shared skills from `shared-standards/.claude/skills/`:
 - Local dev runs the code in-container, live, in debug mode — never the production server
 - Default to dev mode when starting an app locally — any other mode only when explicitly asked
 - `.dockerignore` mandatory & exhaustive
+- Healthchecks live in the Dockerfile, and are language-agnostic and native
 - Container-runtime policy
 
 ### Design system · `standards/rules/design.md`
