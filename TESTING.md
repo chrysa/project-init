@@ -20,7 +20,7 @@ message (FACT — `Makefile`). Run `make docker-test` for the real suite.
 
 ## What is covered (FACT — tests/)
 
-Unit tests (pytest), ~50 test functions:
+Unit tests (pytest):
 
 - `test_manifest.py` — manifest parsing, `standards_profile` default/record,
   non-mapping rejection.
@@ -32,8 +32,6 @@ Unit tests (pytest), ~50 test functions:
   (library/frontend), domain pointer carries home+prefix.
 - `test_sync_standards_domains.py` — registry generate/check, drift detection,
   HTTP source fetch, registry-error exit code.
-- `test_quality_gate.py` — gate parsing (lint/tests/types/secrets), operators,
-  pytest-output parsing, JSON/regex fallbacks.
 
 Naming follows the chrysa convention where applied
 (`test_<unit>_when_<cond>_should_<expected>`, e.g. the forge-adapter tests).

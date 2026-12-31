@@ -5,6 +5,10 @@ RUN pip install --only-binary :all: \
     "pytest>=8.0" "pytest-cov>=5.0" "pytest-mock>=3.14" \
     "pydantic>=2.13.4" "pyyaml>=6.0" "typer>=0.27.1"
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git openssh-client \
+    && rm -rf /var/lib/apt/lists/*
+
 FROM deps AS test
 # Copy only necessary files to avoid inadvertently adding sensitive data
 COPY scripts/ ./scripts/

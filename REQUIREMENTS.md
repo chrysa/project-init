@@ -23,7 +23,7 @@
 | REQ-TECH-002 | Profiles are inheritable and compose via `extends`, cycle-guarded, deterministic union | IMPLEMENTED | `standards_profile_resolver.py` (depth-first, cycle guard) |
 | REQ-TECH-003 | Domain registry `profiles/domains.yaml` generated from shared-standards, drift-checked in CI | IMPLEMENTED | `scripts/sync_standards_domains.py`; `make check-standards-domains`; `tests/test_sync_standards_domains.py` |
 | REQ-TECH-004 | Forge invoked via subprocess; typed `ForgeError` on missing/failing CLI; dry-run supported | IMPLEMENTED | `forge_adapter.py`; `tests/test_forge_adapter.py` |
-| REQ-TECH-005 | Quality-gate regression guard (baseline verify) | IMPLEMENTED | `chrysa-quality-gate` dep; `tests/test_quality_gate.py`; `make quality-gate-verify` |
+| REQ-TECH-005 | Quality-gate regression guard (baseline verify) | IMPLEMENTED | `scripts/quality_gate.py`; `make quality-gate-verify` |
 | REQ-TECH-006 | Delegate to consumed tools; re-implement none of their logic | ADOPTED (policy) | ADR-002 |
 | REQ-TECH-007 | Coverage report (`coverage.xml`) emitted on every CI run | IMPLEMENTED | `.github/workflows/ci.yml`; `make test-cov`/`docker-test` |
 | REQ-TECH-008 | Delegation kill-test: zero post-patch of tool-owned output to reach `make ci` green | PLANNED / gated | ADR-002 kill-test; `tests/e2e-scenarios.md` |
