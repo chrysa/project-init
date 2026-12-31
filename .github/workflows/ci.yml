@@ -53,11 +53,6 @@ jobs:
         steps:
             - uses: actions/checkout@v7.0.1
 
-            - name: Load the chrysa-lib deploy key
-              uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
-              with:
-                  ssh-private-key: ${{ secrets.CHRYSA_LIB_DEPLOY_KEY }}
-
             - name: Run tests via Docker
               run: make docker-test
 
@@ -95,7 +90,7 @@ jobs:
                   project-key: chrysa_project-init
                   organization: chrysa
                   project-name: project-init
-                  sources: project_init
+                  sources: src/project_init
                   tests: tests
                   # Downloaded from the test-results-3.14 artifact into reports/
                   # by the action; matches sonar-scan-python's default path.
